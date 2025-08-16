@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // Yangi JS versiyasiga kompilyatsiya
+    "module": "commonjs", // Node.js uchun
+    "rootDir": "src", // TS fayllar papkasi
+    "outDir": "dist", // JS fayllar chiqadigan papka
+    "esModuleInterop": true, // import/export mosligi
+    "strict": true, // Qattiq tekshiruvlar
+    "skipLibCheck": true, // Kutubxona tiplarini tekshirishni o‘chiradi
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "src"
+  ], // Qaysi papkalarni kiritish
+  "exclude": [
+    "node_modules"
+  ] // Qaysilarini chiqarib tashlash
+}
