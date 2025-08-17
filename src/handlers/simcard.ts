@@ -20,7 +20,8 @@ export const allSimCardsHandler = async (ctx: MyContext) => {
         console.log(simCardsButtons)
         simCardsButtons.push(
             [{ text: "📱➕ Simkarta qo‘shish", callback_data: "add_simcard" }],
-            [{ text: "🔙 Orqaga", callback_data: `street-${household.ownerStreet._id}` }]
+            [{ text: "🔙 Orqaga", callback_data: `street-${household.ownerStreet._id}` }],
+            [{ text: "📝 Xonadon egasi nomini o`zgartrish", callback_data: `edit_houseHold` }]
         );
 
         await ctx.editMessageText(`🏠 ${household.ownerHouse} uyidagi SIM kartalar`, {
@@ -31,4 +32,8 @@ export const allSimCardsHandler = async (ctx: MyContext) => {
     } else {
         await ctx.reply("Bu ko‘cha boshini topa olmadim.");
     }
+}
+
+export const NoSimCardsHandler = async (ctx: MyContext) => {
+    const AllSimCards = await simcardService
 }

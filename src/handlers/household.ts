@@ -8,10 +8,25 @@ export const allHouseholdsHandler = async (ctx: MyContext) => {
     const householdButtons = street?.houseHolders?.map(household => [
         { text: household.ownerHouse || "Noma'lum", callback_data: `household-${household._id}` }
     ]) || [];
-    householdButtons.push([{ text: "🏠➕ Xonadon qo‘shish", callback_data: "add_household_el" }]);
-    await ctx.editMessageText(`🏠 ${street?.name} ko‘chasi`, {
-        reply_markup: {
-            inline_keyboard: householdButtons,
-        },
-    });
+    householdButtons.push(
+        [{ text: "🏠➕ Xonadon qo‘shish", callback_data: "add_household_el" }],
+        [{ text: "📝 Ko‘cha boshi nomini o‘zgartirish", callback_data: `edit_street` }]
+    );
+    try {
+        await ctx.editMessageText(`🏠 ${street?.name} ko‘chasi`, {
+            reply_markup: {
+                inline_keyboard: householdButtons,
+            },
+        });
+    }
+    catch (e: any) {
+       console.log("Error editing message:", e);
+       
+    }
+}
+
+
+export const editHouseholdHandler = async (ctx: MyContext) => {
+    ctx.session!.awaiting = "edit_household_name";
+    ctx.reply("Iltimos, xonadon egasining yangi nomini kiriting:");
 }
