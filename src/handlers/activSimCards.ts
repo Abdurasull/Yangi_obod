@@ -1,5 +1,6 @@
 import { MyContext } from "../models/MySession";
 import { IStreet, Street } from "../models/Street";
+import { sendLongMessage } from "../utils/sendLongMessage";
 
 export const activSimCardsHandler = async (ctx: MyContext) => {
     const streets: IStreet[] = await Street.find().populate("houseHolders");
@@ -13,7 +14,7 @@ Mahallamiz ravnaqi va farovonligi uchun <b b > SIM kartalarni o‘z vaqtida taqd
         const nameStreet = street.name;
         let simCount = 0;
         let householdCount = 0;
-        textAll += `🏙 Ko'cha boshi:<b> ${nameStreet}</b>\n\n`;
+        textAll += `\n🏙 Ko'cha boshi:<b> ${nameStreet}</b>\n\n`;
         const lengthHouse = street.houseHolders?.length || 0;
         if (street.houseHolders) {
             for (let j = 0; j < lengthHouse; j++) {
@@ -24,11 +25,8 @@ Mahallamiz ravnaqi va farovonligi uchun <b b > SIM kartalarni o‘z vaqtida taqd
                     textAll += `🏠 Xonadon: <b>${household.ownerHouse}</b>\n👨‍👩‍👧 A'zolar: <b>${household.maxSimCards}</b> kishi\n📶 SIM kartalar: <b>${household.maxSimCards}/${household.maxSimCards}</b> ✅\n\n`
                 }
             }
-            textAll += `✅ <b>Jami:</b> ${householdCount} ta xonadon SIM kartani to‘liq taqdim qilgan.\n📊 <b>SIM kartalar umumiy soni:</b> ${simCount} ta\n__________________________\n\n`;
+            textAll += `✅ <b>Jami:</b> ${householdCount} ta xonadon SIM kartani to‘liq taqdim qilgan.\n📊 <b>SIM kartalar umumiy soni:</b> ${simCount} ta\n__________________________\n ______________________________ \n\n`;
         }
     }
-    await ctx.reply(`${textAll}`, {
-        parse_mode: "HTML",
-    });
-    // bu yerda bazadan SIM taqdim qilganlarni chiqarasan
+    await sendLongMessage(ctx, textAll);
 }

@@ -1,5 +1,6 @@
 import { MyContext } from "../models/MySession";
 import { IStreet, Street } from "../models/Street";
+import { sendLongMessage } from "../utils/sendLongMessage";
 
 export const noActiveSimCards = async (ctx: MyContext) => {
     const streets: IStreet[] = await Street.find().populate("houseHolders");
@@ -26,12 +27,10 @@ Mahallamiz ravnaqi va yoshlarimizning yorqin kelajagi uchun barcha xonadonlardan
             }
             if (householdCount > 0) {
                 textAll += `🏙 Ko'cha boshi: <b>${nameStreet}</b>\n\n` + textNoActive;
-                textAll += `❗️ <b>Jami:</b> ${householdCount} ta xonadon SIM kartalarni to‘liq taqdim qilmagan.\n📊 <i>SIM kartalar umumiy soni:</i> ${simCount} ta\n__________________________\n\n`;
+                textAll += `❗️ <b>Jami:</b> ${householdCount} ta xonadon SIM kartalarni to‘liq taqdim qilmagan.\n📊 <i>SIM kartalar umumiy soni:</i> ${simCount} ta\n__________________________\n ______________________________ \n\n`;
             }
         }
     }
-    await ctx.reply(`${textAll}`, {
-        parse_mode: "HTML",
-    });
+    await sendLongMessage(ctx, textAll);
     // bu yerda bazadan SIM taqdim qilganlarni chiqarasan
 }
