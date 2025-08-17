@@ -17,14 +17,13 @@ export const allSimCardsHandler = async (ctx: MyContext) => {
             { text: sim.number, callback_data: `simcard-${sim._id}` }
         ]) || [];
 
-        console.log(simCardsButtons)
         simCardsButtons.push(
             [{ text: "📱➕ Simkarta qo‘shish", callback_data: "add_simcard" }],
             [{ text: "🔙 Orqaga", callback_data: `street-${household.ownerStreet._id}` }],
             [{ text: "📝 Xonadon egasi nomini o`zgartrish", callback_data: `edit_houseHold` }]
         );
 
-        await ctx.editMessageText(`🏠 ${household.ownerHouse} uyidagi SIM kartalar`, {
+        await ctx.editMessageText(`🏠 ${household.ownerHouse} uyidagi SIM kartalar ${household.maxSimCards} ta`, {
             reply_markup: {
                 inline_keyboard: simCardsButtons,
             },

@@ -7,14 +7,16 @@ export const startHandler = async (ctx: Context) => {
 
 📱 *SIM taqdim qilganlar*  
 🚫 *SIM taqdim qilmaganlar*  
-🔢 Umumiy SIM-kartalar soni  
+🔢 Umumiy SIM-kartalar soni
+📊 Umumiy hisobot  
 
 👇 Quyidagi menyudan kerakli bo‘limni tanlang!
 `, {
         reply_markup: {
             keyboard: [
-                ["📱 SIM taqdim qilganlar"],
+                ["📱 SIM kartani to‘liq taqdim qilganlar"],
                 ["🚫 SIM taqdim qilmaganlar"],
+                ["📊 Umumiy hisobot"],
             ],
             resize_keyboard: true,   // tugmalarni ixchamlashtiradi
             one_time_keyboard: false // doimiy turadi

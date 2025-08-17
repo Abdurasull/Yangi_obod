@@ -6,6 +6,6 @@ export const streetService = {
         return street.save();
     },
     async getAll() {
-        return Street.find();
+        return Street.find().populate("houseHolders");
     }
 }
