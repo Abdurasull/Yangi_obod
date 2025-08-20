@@ -9,9 +9,9 @@ import { allSimCardsHandler } from "./handlers/simcard";
 import { menuHandler } from "./handlers/menuHandler";
 import { Configvariable } from "./models/Config";
 import { activSimCardsHandler } from "./handlers/activSimCards";
-import { streetService } from "./services/streetService";
 import { IStreet, Street } from "./models/Street";
 import { noActiveSimCards } from "./handlers/noActiveSimCards";
+import { Household } from "./models/Household";
 
 if(!config.BOT_TOKEN){
     console.error("BOT_TOKEN is not defined in the config.");
@@ -106,6 +106,12 @@ bot.action("add_household_el", async (ctx: MyContext) => {
     bot.action("add_simcard", async (ctx: MyContext) => {
     ctx.session!.awaiting = "add_simcard";
     ctx.reply("SIM karta raqamini kiriting:");
+});
+bot.action("delete_House", async (ctx: MyContext) => {
+    const deleteId = ctx.session!.id;
+    await Household.findByIdAndDelete(deleteId);
+    ctx.reply("Xonadon o‘chirildi.");
+    
 });
 bot.on("text", saveStreedNameHandler);
 bot.action(/street-(.+)/, allHouseholdsHandler);
