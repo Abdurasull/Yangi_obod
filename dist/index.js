@@ -12,6 +12,7 @@ const Config_1 = require("./models/Config");
 const activSimCards_1 = require("./handlers/activSimCards");
 const Street_1 = require("./models/Street");
 const noActiveSimCards_1 = require("./handlers/noActiveSimCards");
+const Household_1 = require("./models/Household");
 if (!config_1.config.BOT_TOKEN) {
     console.error("BOT_TOKEN is not defined in the config.");
     process.exit(1);
@@ -94,6 +95,12 @@ bot.action("add_household_el", async (ctx) => {
 bot.action("add_simcard", async (ctx) => {
     ctx.session.awaiting = "add_simcard";
     ctx.reply("SIM karta raqamini kiriting:");
+});
+bot.action("delete_House", async (ctx) => {
+    const deleteId = ctx.session.id;
+    await Household_1.Household.findByIdAndDelete(deleteId);
+    ctx.reply("Xonadon o‘chirildi.");
+    ctx.session.id = undefined;
 });
 bot.on("text", street_1.saveStreedNameHandler);
 bot.action(/street-(.+)/, household_1.allHouseholdsHandler);

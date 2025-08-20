@@ -79,16 +79,24 @@ const saveStreedNameHandler = async (ctx) => {
     }
     if (ctx.session.awaiting === 'edit_household_name' && ctx.message && "text" in ctx.message) {
         const householdId = ctx.session.id;
-        const newHouseholdName = ctx.message.text.trim();
-        const household = await Household_1.Household.findById(householdId);
-        if (household) {
-            household.ownerHouse = newHouseholdName;
-            await household.save();
-            ctx.session.awaiting = undefined;
-            await ctx.reply(`Xonadon egasining nomi o‘zgartirildi: ${newHouseholdName}`);
+        if (ctx.message.text.indexOf("#") === -1) {
+            const maxSimCards = 2;
+            const newHouseholdName = ctx.message.text.trim();
         }
         else {
-            await ctx.reply("Bu xonadonni topa olmadim.");
+            const maxSimCards = parseInt(ctx.message.text.split("#")[1]) || 2; // Default to 2 if not specified
+            const newHouseholdName = ctx.message.text.split("#")[0].trim();
+            const household = await Household_1.Household.findById(householdId);
+            if (household) {
+                household.ownerHouse = newHouseholdName;
+                household.maxSimCards = maxSimCards;
+                await household.save();
+                ctx.session.awaiting = undefined;
+                await ctx.reply(`Xonadon egasining nomi o‘zgartirildi: ${newHouseholdName}`);
+            }
+            else {
+                await ctx.reply("Bu xonadonni topa olmadim.");
+            }
         }
     }
 };

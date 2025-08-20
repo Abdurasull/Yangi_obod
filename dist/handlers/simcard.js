@@ -12,11 +12,7 @@ const allSimCardsHandler = async (ctx) => {
         const simCardsButtons = household.simCards.map(sim => [
             { text: sim.number, callback_data: `simcard-${sim._id}` }
         ]) || [];
-        simCardsButtons.push(
-            [{ text: "📱➕ Simkarta qo‘shish", callback_data: "add_simcard" }], 
-            [{ text: "🔙 Orqaga", callback_data: `street-${household.ownerStreet._id}` }], 
-            [{ text: "📝 Xonadon egasi nomini o`zgartrish", callback_data: `edit_houseHold` }], 
-            );
+        simCardsButtons.push([{ text: "📱➕ Simkarta qo‘shish", callback_data: "add_simcard" }], [{ text: "📝 Xonadon egasi nomini o`zgartrish", callback_data: `edit_houseHold` }], [{ text: "🔙 Orqaga", callback_data: `street-${household.ownerStreet._id}` }, { text: "👉 🗑 O‘chirish", callback_data: `delete_House` }]);
         await ctx.editMessageText(`🏠 ${household.ownerHouse} uyidagi SIM kartalar ${household.maxSimCards} ta`, {
             reply_markup: {
                 inline_keyboard: simCardsButtons,

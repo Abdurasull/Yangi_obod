@@ -111,6 +111,7 @@ bot.action("delete_House", async (ctx: MyContext) => {
     const deleteId = ctx.session!.id;
     await Household.findByIdAndDelete(deleteId);
     ctx.reply("Xonadon o‘chirildi.");
+    ctx.session!.id = undefined;
     
 });
 bot.on("text", saveStreedNameHandler);

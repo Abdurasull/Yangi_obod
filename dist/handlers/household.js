@@ -24,6 +24,6 @@ const allHouseholdsHandler = async (ctx) => {
 exports.allHouseholdsHandler = allHouseholdsHandler;
 const editHouseholdHandler = async (ctx) => {
     ctx.session.awaiting = "edit_household_name";
-    ctx.reply("Iltimos, xonadon egasining yangi nomini kiriting:");
+    ctx.reply("Iltimos, xonadon egasining yangi nomini kiriting va agar Paspott sonini ham o‘zgartirmoqchi bo`lsangiz, # belgisidan keyin voyaga yetganlar sonini kiriting:");
 };
 exports.editHouseholdHandler = editHouseholdHandler;
